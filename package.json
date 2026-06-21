@@ -1,0 +1,15 @@
+{
+  "name": "sp_project_backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend API for GovtConnect (SP Project) - stores data in JSON (no native deps)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
+

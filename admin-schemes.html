@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add New Scheme</title>
+<style>
+body{font-family:Arial;background:#f2f4f7;padding:40px;}
+.card{background:white;padding:20px;border-radius:6px;width:400px;}
+input,textarea,button{
+    width:100%;
+    padding:8px;
+    margin-top:10px;
+}
+button{
+    background:#198754;
+    color:white;
+    border:none;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h3>Add New Scheme / Notification</h3>
+
+<input id="title" placeholder="Scheme Title">
+<textarea id="desc" placeholder="Description"></textarea>
+<button onclick="add()">Publish</button>
+</div>
+
+<script>
+function add(){
+    const payload = {
+        title: document.getElementById("title").value,
+        desc: document.getElementById("desc").value,
+        date: new Date().toLocaleString()
+    };
+
+    fetch('http://localhost:3000/api/schemes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    })
+    .then(r => r.json())
+    .then(data => {
+        if(!data.ok){
+            alert(data.error || 'Could not publish scheme');
+            return;
+        }
+        alert("Scheme published");
+    })
+    .catch(() => alert('Scheme publish failed (server not reachable)'));
+}
+</script>
+
+</body>
+</html>
